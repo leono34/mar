@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mar Díaz Vargas ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 50%, #e6f3ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Barra lateral */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 20px;
+            box-shadow: 2px 0 20px rgba(255, 182, 193, 0.3);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #8b0051;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+            background: linear-gradient(45deg, #ff8fab, #d63384);
+        }
+
+        .button.active {
+            background: linear-gradient(45deg, #8b0051, #6c1e3e);
+            transform: scale(1.05);
+        }
+
+        /* Área principal */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .effect-area {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Efectos base */
+        .hidden {
+            display: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: shooting-star 3s linear infinite;
+        }
+
+        @keyframes shooting-star {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        .floating-text {
+            position: absolute;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .flower {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ff6b9d, #c44569);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: grow 2s ease-out forwards;
+            cursor: pointer;
+        }
+
+        @keyframes grow {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 52px;
+            height: 80px;
+            position: absolute;
+            left: 50px;
+            top: 0;
+            background: #ff6b9d;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            14% { transform: translate(-50%, -50%) scale(1.1); }
+            28% { transform: translate(-50%, -50%) scale(1); }
+            42% { transform: translate(-50%, -50%) scale(1.1); }
+            70% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .cloud {
+            position: absolute;
+            background: #fff;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: drift 20s linear infinite;
+        }
+
+        .cloud:before,
+        .cloud:after {
+            content: '';
+            position: absolute;
+            background: #fff;
+            border-radius: 50px;
+        }
+
+        @keyframes drift {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .envelope {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 120px;
+            background: #f4f4f4;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .letter {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 200px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #8b0051;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            transition: all 0.5s ease;
+        }
+
+        .letter.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .teddy {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: #8B4513;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .candle {
+            position: absolute;
+            width: 20px;
+            height: 60px;
+            background: #ff6b9d;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 15px;
+            background: radial-gradient(circle, #ffa500, #ff4500);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: orbit 10s linear infinite;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+
+        .wish-box {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            transition: all 0.5s ease;
+        }
+
+        .wish-box.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .wish-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ff6b9d;
+            border-radius: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        .wish-button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 10px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .button {
+                font-size: 1rem;
+                padding: 12px;
+            }
+
+            .sidebar h1 {
+                font-size: 1.5rem;
+            }
+
+            .floating-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Partículas de amor */
+        .love-particle {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #ff6b9d;
+            animation: float-up 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+
+        .constellation {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        .message-tooltip {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            color: #8b0051;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .message-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>Para mi amor<br>Elisbeth del Mar</h1>
+            <button class="button" onclick="activateEffect('stars')">✨ Estrellas para ti</button>
+            <button class="button" onclick="activateEffect('starrynight')">🌌 La Noche Estrellada</button>
+            <button class="button" onclick="activateEffect('flowers')">🌹 Flores para mi amor</button>
+            <button class="button" onclick="activateEffect('heart')">💖 Late mi corazón por ti</button>
+            <button class="button" onclick="activateEffect('clouds')">☁️ En las nubes contigo</button>
+            <button class="button" onclick="activateEffect('letter')">💌 Carta mágica</button>
+            <button class="button" onclick="activateEffect('teddy')">🧸 Osito sorpresa</button>
+            <button class="button" onclick="activateEffect('wish')">⭐ Pide un deseo</button>
+            <button class="button" onclick="activateEffect('candles')">🕯️ Velas de amor</button>
+            <button class="button" onclick="activateEffect('universe')">🌍 Mi mundo contigo</button>
+        </div>
+
+        <div class="main-content">
+            <div class="effect-area" id="effectArea">
+                <div class="floating-text" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+                    Elige un botón para comenzar la magia ✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip para mensajes -->
+    <div class="message-tooltip" id="messageTooltip"></div>
+
+    <script>
+        let currentEffect = null;
+        let effectInterval = null;
+
+        // Mensajes románticos
+        const loveMessages = [
+            "Eres mi estrella más brillante",
+            "Tu sonrisa ilumina mi mundo",
+            "Contigo cada día es especial",
+            "Eres mi flor favorita",
+            "Tu amor es mi inspiración",
+            "Juntos somos infinitos",
+            "Eres mi sueño hecho realidad",
+            "Tu corazón es mi hogar",
+            "Eres mi razón de ser",
+            "Contigo el amor es eterno"
+        ];
+
+        const candleReasons = [
+            "Por tu hermosa sonrisa",
+            "Por cómo me haces sentir especial",
+            "Por tu dulce manera de ser",
+            "Por todos nuestros momentos juntos",
+            "Por tu corazón tan noble",
+            "Por cómo iluminas mis días",
+            "Por ser tan única y especial",
+            "Por tu amor incondicional",
+            "Por hacerme mejor persona",
+            "Por ser mi compañera de vida"
+        ];
+
+        function clearEffects() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.innerHTML = '';
+            if (effectInterval) {
+                clearInterval(effectInterval);
+                effectInterval = null;
+            }
+            
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+
+        function activateEffect(effectName) {
+            clearEffects();
+            
+            // Agregar clase active al botón clickeado
+            event.target.classList.add('active');
+            
+            currentEffect = effectName;
+            
+            switch(effectName) {
+                case 'stars':
+                    createStarsEffect();
+                    break;
+                case 'starrynight':
+                    createStarryNightEffect();
+                    break;
+                case 'flowers':
+                    createFlowersEffect();
+                    break;
+                case 'heart':
+                    createHeartEffect();
+                    break;
+                case 'clouds':
+                    createCloudsEffect();
+                    break;
+                case 'letter':
+                    createLetterEffect();
+                    break;
+                case 'teddy':
+                    createTeddyEffect();
+                    break;
+                case 'wish':
+                    createWishEffect();
+                    break;
+                case 'candles':
+                    createCandlesEffect();
+                    break;
+                case 'universe':
+                    createUniverseEffect();
+                    break;
+            }
+        }
+
+        function createStarsEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%)';
+            
+            // Crear texto flotante con el nombre
+            const nameText = document.createElement('div');
+            nameText.className = 'floating-text';
+            nameText.innerHTML = 'Mar Díaz <br>✨ Eres mi estrella más brillante ✨';
+            nameText.style.left = '50%';
+            nameText.style.top = '20%';
+            nameText.style.transform = 'translateX(-50%)';
+            nameText.style.textAlign = 'center';
+            effectArea.appendChild(nameText);
+
+            // Crear lluvia de estrellas
+            effectInterval = setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                
+                // Algunas estrellas más grandes y brillantes
+                if (Math.random() > 0.7) {
+                    star.style.width = '6px';
+                    star.style.height = '6px';
+                    star.style.boxShadow = '0 0 10px #fff';
+                }
+                
+                effectArea.appendChild(star);
+                
+                // Remover estrella después de la animación
+                setTimeout(() => {
+                    if (star.parentNode) {
+                        star.parentNode.removeChild(star);
+                    }
+                }, 3000);
+            }, 200);
+
+            // Agregar mensaje de amor flotante
+            setTimeout(() => {
+                const loveText = document.createElement('div');
+                loveText.className = 'floating-text';
+                loveText.innerHTML = 'Te amo ❤️';
+                loveText.style.left = '70%';
+                loveText.style.top = '60%';
+                loveText.style.fontSize = '3rem';
+                loveText.style.color = '#ff6b9d';
+                effectArea.appendChild(loveText);
+            }, 2000);
+        }
+
+        function createStarryNightEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%)';
+            
+            // Crear constelaciones que forman las iniciales E.D.V
+            const constellations = [
+                // Letra E
+                {x: 20, y: 30}, {x: 25, y: 30}, {x: 30, y: 30},
+                {x: 20, y: 40}, {x: 25, y: 40},
+                {x: 20, y: 50}, {x: 25, y: 50}, {x: 30, y: 50},
+                
+                // Letra D
+                {x: 40, y: 30}, {x: 45, y: 30}, {x: 50, y: 35},
+                {x: 40, y: 40}, {x: 50, y: 40},
+                {x: 40, y: 50}, {x: 45, y: 50}, {x: 50, y: 45},
+                
+                // Letra V
+                {x: 60, y: 30}, {x: 70, y: 30},
+                {x: 62, y: 40}, {x: 68, y: 40},
+                {x: 65, y: 50}
+            ];
+
+            constellations.forEach((pos, index) => {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'constellation';
+                    star.style.left = pos.x + '%';
+                    star.style.top = pos.y + '%';
+                    star.style.animation = 'twinkle 2s ease-in-out infinite';
+                    star.style.animationDelay = (index * 0.1) + 's';
+                    effectArea.appendChild(star);
+                }, index * 100);
+            });
+
+            // Nombre completo flotante
+            setTimeout(() => {
+                const nameText = document.createElement('div');
+                nameText.className = 'floating-text';
+                nameText.innerHTML = 'Mar Díaz <br>Mi constelación favorita ⭐';
+                nameText.style.left = '50%';
+                nameText.style.top = '70%';
+                nameText.style.transform = 'translateX(-50%)';
+                nameText.style.textAlign = 'center';
+                nameText.style.fontSize = '2.5rem';
+                effectArea.appendChild(nameText);
+            }, 2000);
+
+            // Agregar CSS para el efecto twinkle
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes twinkle {
+                    0%, 100% { opacity: 0.3; transform: scale(1); }
+                    50% { opacity: 1; transform: scale(1.2); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function createFlowersEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #a8e6cf 0%, #dcedc1 50%, #ffd3a5 100%)';
+            
+            // Crear flores que crecen desde abajo
+            const flowerTypes = ['🌹', '🌻', '🌺', '🌷', '🌸'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.innerHTML = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                    flower.style.left = Math.random() * 90 + '%';
+                    flower.style.bottom = '0px';
+                    flower.style.fontSize = '3rem';
+                    flower.style.background = 'transparent';
+                    flower.style.borderRadius = '0';
+                    flower.style.width = 'auto';
+                    flower.style.height = 'auto';
+                    flower.style.cursor = 'pointer';
+                    
+                    // Evento hover para mostrar mensaje
+                    flower.addEventListener('mouseenter', (e) => {
+                        showTooltip(e, loveMessages[Math.floor(Math.random() * loveMessages.length)]);
+                    });
+                    
+                    flower.addEventListener('mouseleave', hideTooltip);
+                    
+                    effectArea.appendChild(flower);
+                }, i * 300);
+            }
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'Mar , eres mi jardín de amor 🌹<br>Cada flor representa un motivo por el que te amo';
+            mainText.style.left = '50%';
+            mainText.style.top = '15%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#8b0051';
+            effectArea.appendChild(mainText);
+        }
+
+        function createHeartEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%)';
+            
+            // Crear corazón principal
+            const heart = document.createElement('div');
+            heart.className = 'heart heart-beat';
+            effectArea.appendChild(heart);
+            
+            // Crear partículas de amor
+            effectInterval = setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'love-particle';
+                particle.innerHTML = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+                particle.style.left = (50 + (Math.random() - 0.5) * 40) + '%';
+                particle.style.top = (50 + (Math.random() - 0.5) * 40) + '%';
+                effectArea.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 3000);
+            }, 800);
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'Mi corazón late solo por ti<br>Elisbeth del Mar ❤️';
+            mainText.style.left = '50%';
+            mainText.style.top = '15%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#8b0051';
+            mainText.style.fontSize = '2.5rem';
+            effectArea.appendChild(mainText);
+        }
+
+        function createCloudsEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #74b9ff 0%, #0984e3 50%, #a29bfe 100%)';
+            
+            // Crear nubes flotantes
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const cloud = document.createElement('div');
+                    cloud.className = 'cloud';
+                    cloud.style.width = (60 + Math.random() * 40) + 'px';
+                    cloud.style.height = (40 + Math.random() * 20) + 'px';
+                    cloud.style.top = Math.random() * 70 + '%';
+                    cloud.style.animationDuration = (15 + Math.random() * 10) + 's';
+                    cloud.style.cursor = 'pointer';
+                    
+                    // Al hacer clic, la nube se disipa y muestra una "foto"
+                    cloud.addEventListener('click', () => {
+                        cloud.style.opacity = '0';
+                        setTimeout(() => {
+                            const photo = document.createElement('div');
+                            photo.style.position = 'absolute';
+                            photo.style.left = cloud.style.left;
+                            photo.style.top = cloud.style.top;
+                            photo.style.width = '100px';
+                            photo.style.height = '100px';
+                            photo.style.background = '#fff';
+                            photo.style.borderRadius = '10px';
+                            photo.style.display = 'flex';
+                            photo.style.alignItems = 'center';
+                            photo.style.justifyContent = 'center';
+                            photo.style.fontSize = '0.8rem';
+                            photo.style.color = '#8b0051';
+                            photo.style.textAlign = 'center';
+                            photo.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+                            photo.innerHTML = '📸<br>Nuestro<br>recuerdo';
+                            effectArea.appendChild(photo);
+                            
+                            if (cloud.parentNode) {
+                                cloud.parentNode.removeChild(cloud);
+                            }
+                        }, 500);
+                    });
+                    
+                    effectArea.appendChild(cloud);
+                }, i * 500);
+            }
+
+            // Globo aerostático
+            setTimeout(() => {
+                const balloon = document.createElement('div');
+                balloon.style.position = 'absolute';
+                balloon.style.left = '10%';
+                balloon.style.top = '20%';
+                balloon.style.fontSize = '4rem';
+                balloon.innerHTML = '🎈';
+                balloon.style.animation = 'float 6s ease-in-out infinite';
+                effectArea.appendChild(balloon);
+                
+                const balloonText = document.createElement('div');
+                balloonText.className = 'floating-text';
+                balloonText.innerHTML = 'Mar  & Yo<br>Volando juntos';
+                balloonText.style.left = '15%';
+                balloonText.style.top = '35%';
+                balloonText.style.fontSize = '1.5rem';
+                effectArea.appendChild(balloonText);
+            }, 2000);
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'En las nubes contigo, Mar  ☁️<br>Haz clic en las nubes para ver nuestros recuerdos';
+            mainText.style.left = '50%';
+            mainText.style.top = '80%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#fff';
+            effectArea.appendChild(mainText);
+        }
+
+        function createLetterEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #ffeef8 0%, #f0e6ff 100%)';
+            
+            // Crear sobre
+            const envelope = document.createElement('div');
+            envelope.className = 'envelope';
+            envelope.innerHTML = '💌';
+            envelope.style.fontSize = '4rem';
+            envelope.style.display = 'flex';
+            envelope.style.alignItems = 'center';
+            envelope.style.justifyContent = 'center';
+            envelope.style.background = '#ff6b9d';
+            envelope.style.color = '#fff';
+            effectArea.appendChild(envelope);
+            
+            // Crear carta
+            const letter = document.createElement('div');
+            letter.className = 'letter';
+            letter.innerHTML = `
+                <h3 style="text-align: center; margin-bottom: 15px;">Para mi amor Mar </h3>
+                <p id="letterText" style="line-height: 1.6;"></p>
+                <p style="text-align: right; margin-top: 20px; font-style: italic;">Con todo mi amor ❤️</p>
+            `;
+            effectArea.appendChild(letter);
+            
+            const letterText = "Mi querida Mar Díaz , cada día que pasa me enamoro más de ti. Tu sonrisa ilumina mis días más oscuros, tu risa es la melodía más hermosa que he escuchado. Eres mi inspiración, mi motivación y mi razón de ser. Gracias por existir y por permitirme amarte. Eres y serás siempre el amor de mi vida.";
+            
+            // Evento click en el sobre
+            envelope.addEventListener('click', () => {
+                letter.classList.add('show');
+                
+                // Efecto de escritura automática
+                let i = 0;
+                const textElement = document.getElementById('letterText');
+                const typeWriter = () => {
+                    if (i < letterText.length) {
+                        textElement.innerHTML += letterText.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                };
+                
+                setTimeout(typeWriter, 500);
+            });
+
+            // Mensaje de instrucción
+            const instruction = document.createElement('div');
+            instruction.className = 'floating-text';
+            instruction.innerHTML = 'Haz clic en el sobre para leer la carta 💌';
+            instruction.style.left = '50%';
+            instruction.style.top = '20%';
+            instruction.style.transform = 'translateX(-50%)';
+            instruction.style.textAlign = 'center';
+            instruction.style.color = '#8b0051';
+            effectArea.appendChild(instruction);
+        }
+
+        function createTeddyEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #fd79a8 100%)';
+            
+            // Crear osito
+            const teddy = document.createElement('div');
+            teddy.className = 'teddy';
+            teddy.innerHTML = '🧸';
+            teddy.style.fontSize = '8rem';
+            teddy.style.display = 'flex';
+            teddy.style.alignItems = 'center';
+            teddy.style.justifyContent = 'center';
+            teddy.style.background = 'transparent';
+            effectArea.appendChild(teddy);
+            
+            // Evento click en el osito
+            teddy.addEventListener('click', () => {
+                // Crear mariposas
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const butterfly = document.createElement('div');
+                        butterfly.style.position = 'absolute';
+                        butterfly.style.left = '50%';
+                        butterfly.style.top = '50%';
+                        butterfly.style.fontSize = '2rem';
+                        butterfly.innerHTML = '🦋';
+                        butterfly.style.animation = `fly-away-${i} 3s ease-out forwards`;
+                        effectArea.appendChild(butterfly);
+                        
+                        // Crear animación única para cada mariposa
+                        const style = document.createElement('style');
+                        style.textContent = `
+                            @keyframes fly-away-${i} {
+                                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                                20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                                100% { 
+                                    opacity: 0; 
+                                    transform: translate(${(Math.random() - 0.5) * 800}px, ${(Math.random() - 0.5) * 600}px) scale(0.5); 
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                        
+                        setTimeout(() => {
+                            if (butterfly.parentNode) {
+                                butterfly.parentNode.removeChild(butterfly);
+                            }
+                        }, 3000);
+                    }, i * 200);
+                }
+                
+                // Mensaje de agradecimiento
+                setTimeout(() => {
+                    const thankYou = document.createElement('div');
+                    thankYou.className = 'floating-text';
+                    thankYou.innerHTML = 'Gracias por existir, Mar  ❤️<br>Eres mi regalo más preciado';
+                    thankYou.style.left = '50%';
+                    thankYou.style.top = '20%';
+                    thankYou.style.transform = 'translateX(-50%)';
+                    thankYou.style.textAlign = 'center';
+                    thankYou.style.color = '#8b0051';
+                    thankYou.style.fontSize = '2.5rem';
+                    effectArea.appendChild(thankYou);
+                }, 1000);
+                
+                // Efecto zoom de abrazo
+                teddy.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                setTimeout(() => {
+                    teddy.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 1000);
+            });
+
+            // Mensaje de instrucción
+            const instruction = document.createElement('div');
+            instruction.className = 'floating-text';
+            instruction.innerHTML = 'Haz clic en el osito para recibir un abrazo 🤗';
+            instruction.style.left = '50%';
+            instruction.style.top = '80%';
+            instruction.style.transform = 'translateX(-50%)';
+            instruction.style.textAlign = 'center';
+            instruction.style.color = '#8b0051';
+            effectArea.appendChild(instruction);
+        }
+
+        function createWishEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%)';
+            
+            // Crear estrella fugaz
+            const shootingStar = document.createElement('div');
+            shootingStar.style.position = 'absolute';
+            shootingStar.style.left = '10%';
+            shootingStar.style.top = '20%';
+            shootingStar.style.width = '4px';
+            shootingStar.style.height = '4px';
+            shootingStar.style.background = '#fff';
+            shootingStar.style.borderRadius = '50%';
+            shootingStar.style.boxShadow = '0 0 20px #fff';
+            shootingStar.style.animation = 'shooting-star 2s ease-out forwards';
+            effectArea.appendChild(shootingStar);
+            
+            // Crear caja de deseos
+            const wishBox = document.createElement('div');
+            wishBox.className = 'wish-box';
+            wishBox.innerHTML = `
+                <h3 style="font-family: 'Dancing Script', cursive; color: #8b0051; margin-bottom: 15px;">
+                    Pide un deseo, Mar  ⭐
+                </h3>
+                <input type="text" class="wish-input" placeholder="Escribe tu deseo aquí..." id="wishInput">
+                <br>
+                <button class="wish-button" onclick="saveWish()">Guardar Deseo ✨</button>
+                <div id="savedWishes" style="margin-top: 20px; font-family: 'Dancing Script', cursive; color: #8b0051;"></div>
+            `;
+            effectArea.appendChild(wishBox);
+            
+            // Mostrar caja después de la estrella fugaz
+            setTimeout(() => {
+                wishBox.classList.add('show');
+            }, 2000);
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'Una estrella fugaz para ti, mi amor ⭐<br>Todos tus deseos se harán realidad';
+            mainText.style.left = '50%';
+            mainText.style.top = '10%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#fff';
+            effectArea.appendChild(mainText);
+        }
+
+        function saveWish() {
+            const wishInput = document.getElementById('wishInput');
+            const savedWishes = document.getElementById('savedWishes');
+            const wish = wishInput.value.trim();
+            
+            if (wish) {
+                const wishElement = document.createElement('div');
+                wishElement.style.background = 'linear-gradient(45deg, #ff6b9d, #c44569)';
+                wishElement.style.color = 'white';
+                wishElement.style.padding = '10px';
+                wishElement.style.borderRadius = '15px';
+                wishElement.style.margin = '5px 0';
+                wishElement.innerHTML = `✨ "${wish}" - Guardado en el cajón de los deseos`;
+                savedWishes.appendChild(wishElement);
+                
+                wishInput.value = '';
+                
+                // Crear partículas mágicas
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.style.position = 'absolute';
+                        particle.style.left = '50%';
+                        particle.style.top = '50%';
+                        particle.style.fontSize = '1.5rem';
+                        particle.innerHTML = '✨';
+                        particle.style.animation = `magic-particle-${i} 2s ease-out forwards`;
+                        document.getElementById('effectArea').appendChild(particle);
+                        
+                        const style = document.createElement('style');
+                        style.textContent = `
+                            @keyframes magic-particle-${i} {
+                                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                                50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                                100% { 
+                                    opacity: 0; 
+                                    transform: translate(${(Math.random() - 0.5) * 200}px, ${(Math.random() - 0.5) * 200}px) scale(0); 
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                        
+                        setTimeout(() => {
+                            if (particle.parentNode) {
+                                particle.parentNode.removeChild(particle);
+                            }
+                        }, 2000);
+                    }, i * 100);
+                }
+            }
+        }
+
+        function createCandlesEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'linear-gradient(135deg, #2c1810 0%, #8b4513 50%, #d2691e 100%)';
+            
+            // Crear velas
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const candle = document.createElement('div');
+                    candle.className = 'candle';
+                    candle.style.left = Math.random() * 90 + '%';
+                    candle.style.top = Math.random() * 80 + 20 + '%';
+                    
+                    const flame = document.createElement('div');
+                    flame.className = 'flame';
+                    flame.style.opacity = '0';
+                    candle.appendChild(flame);
+                    
+                    candle.addEventListener('click', () => {
+                        flame.style.opacity = '1';
+                        
+                        // Mostrar razón por la que la amo
+                        const reason = document.createElement('div');
+                        reason.style.position = 'absolute';
+                        reason.style.left = candle.style.left;
+                        reason.style.top = (parseInt(candle.style.top) - 10) + '%';
+                        reason.style.background = 'rgba(255, 255, 255, 0.9)';
+                        reason.style.padding = '8px 12px';
+                        reason.style.borderRadius = '15px';
+                        reason.style.fontSize = '0.9rem';
+                        reason.style.color = '#8b0051';
+                        reason.style.fontFamily = "'Dancing Script', cursive";
+                        reason.style.whiteSpace = 'nowrap';
+                        reason.style.boxShadow = '0 3px 10px rgba(0,0,0,0.2)';
+                        reason.style.transform = 'translateX(-50%)';
+                        reason.innerHTML = candleReasons[i % candleReasons.length];
+                        effectArea.appendChild(reason);
+                        
+                        setTimeout(() => {
+                            if (reason.parentNode) {
+                                reason.parentNode.removeChild(reason);
+                            }
+                        }, 3000);
+                    });
+                    
+                    effectArea.appendChild(candle);
+                }, i * 300);
+            }
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'Velas de amor para ti, Mar  🕯️<br>Haz clic en cada vela para descubrir por qué te amo';
+            mainText.style.left = '50%';
+            mainText.style.top = '10%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#fff';
+            effectArea.appendChild(mainText);
+        }
+
+        function createUniverseEffect() {
+            const effectArea = document.getElementById('effectArea');
+            effectArea.style.background = 'radial-gradient(circle, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%)';
+            
+            // Crear planetas
+            const planets = [
+                {color: '#ff6b9d', size: '40px', content: 'Nuestro primer beso 💋'},
+                {color: '#74b9ff', size: '35px', content: 'Nuestra primera cita 🌹'},
+                {color: '#a29bfe', size: '45px', content: 'El día que te conocí ✨'},
+                {color: '#fd79a8', size: '50px', content: 'Nuestro amor eterno ❤️'},
+                {color: '#fdcb6e', size: '30px', content: 'Tus hermosos ojos 👀'},
+                {color: '#6c5ce7', size: '38px', content: 'Tu dulce sonrisa 😊'}
+            ];
+            
+            planets.forEach((planetData, index) => {
+                setTimeout(() => {
+                    const planet = document.createElement('div');
+                    planet.className = 'planet';
+                    planet.style.width = planetData.size;
+                    planet.style.height = planetData.size;
+                    planet.style.background = planetData.color;
+                    planet.style.left = '50%';
+                    planet.style.top = '50%';
+                    planet.style.animationDelay = (index * 0.5) + 's';
+                    planet.style.animationDuration = (8 + index * 2) + 's';
+                    
+                    planet.addEventListener('click', () => {
+                        const memory = document.createElement('div');
+                        memory.style.position = 'absolute';
+                        memory.style.left = '50%';
+                        memory.style.top = '50%';
+                        memory.style.transform = 'translate(-50%, -50%)';
+                        memory.style.background = 'rgba(255, 255, 255, 0.95)';
+                        memory.style.padding = '20px';
+                        memory.style.borderRadius = '20px';
+                        memory.style.fontSize = '1.2rem';
+                        memory.style.color = '#8b0051';
+                        memory.style.fontFamily = "'Dancing Script', cursive";
+                        memory.style.textAlign = 'center';
+                        memory.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                        memory.style.zIndex = '1000';
+                        memory.innerHTML = planetData.content + '<br><br><small>Haz clic para cerrar</small>';
+                        
+                        memory.addEventListener('click', () => {
+                            if (memory.parentNode) {
+                                memory.parentNode.removeChild(memory);
+                            }
+                        });
+                        
+                        effectArea.appendChild(memory);
+                    });
+                    
+                    effectArea.appendChild(planet);
+                }, index * 500);
+            });
+            
+            // Planeta corazón especial en el centro
+            setTimeout(() => {
+                const heartPlanet = document.createElement('div');
+                heartPlanet.style.position = 'absolute';
+                heartPlanet.style.left = '50%';
+                heartPlanet.style.top = '50%';
+                heartPlanet.style.transform = 'translate(-50%, -50%)';
+                heartPlanet.style.fontSize = '4rem';
+                heartPlanet.innerHTML = '💖';
+                heartPlanet.style.animation = 'heartbeat 2s ease-in-out infinite';
+                heartPlanet.style.cursor = 'pointer';
+                
+                heartPlanet.addEventListener('click', () => {
+                    const loveMessage = document.createElement('div');
+                    loveMessage.className = 'floating-text';
+                    loveMessage.innerHTML = 'Mar Díaz <br>Eres mi universo completo ❤️<br>Mi mundo gira a tu alrededor';
+                    loveMessage.style.left = '50%';
+                    loveMessage.style.top = '20%';
+                    loveMessage.style.transform = 'translateX(-50%)';
+                    loveMessage.style.textAlign = 'center';
+                    loveMessage.style.color = '#fff';
+                    loveMessage.style.fontSize = '2.5rem';
+                    effectArea.appendChild(loveMessage);
+                });
+                
+                effectArea.appendChild(heartPlanet);
+            }, 3000);
+
+            // Mensaje principal
+            const mainText = document.createElement('div');
+            mainText.className = 'floating-text';
+            mainText.innerHTML = 'Mi mundo contigo, Mar  🌍<br>Haz clic en los planetas para explorar nuestros recuerdos';
+            mainText.style.left = '50%';
+            mainText.style.top = '85%';
+            mainText.style.transform = 'translateX(-50%)';
+            mainText.style.textAlign = 'center';
+            mainText.style.color = '#fff';
+            effectArea.appendChild(mainText);
+        }
+
+        function showTooltip(event, message) {
+            const tooltip = document.getElementById('messageTooltip');
+            tooltip.innerHTML = message;
+            tooltip.style.left = event.pageX + 10 + 'px';
+            tooltip.style.top = event.pageY - 40 + 'px';
+            tooltip.classList.add('show');
+        }
+
+        function hideTooltip() {
+            const tooltip = document.getElementById('messageTooltip');
+            tooltip.classList.remove('show');
+        }
+
+        // Inicializar con efecto por defecto
+        window.addEventListener('load', () => {
+            // Agregar música de fondo (comentado para usar cuando tengas el archivo)
+            // const audio = new Audio('ruta/a/tu/musica-romantica.mp3');
+            // audio.loop = true;
+            // audio.volume = 0.3;
+            // audio.play().catch(e => console.log('Audio no pudo reproducirse automáticamente'));
+        });
+    </script>
+</body>
+</html>
